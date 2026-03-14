@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Premium Catalog Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+transition:background 0.3s,color 0.3s;
+}
+
+body{background:#f4f4f4}
+
+/* HERO */
+.hero{
+height:70vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+background:linear-gradient(-45deg,#ff4d4d,#ff9a9e,#fad0c4,#ff4d4d);
+background-size:400% 400%;
+animation:gradient 8s ease infinite;
+}
+@keyframes gradient{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+.hero h1{font-size:40px}
+.hero p{margin:10px 0 20px}
+.hero button{
+padding:12px 25px;
+border:none;
+border-radius:25px;
+background:#111;
+color:white;
+cursor:pointer;
+}
+
+/* TOP BAR */
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 30px;
+background:white;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+flex-wrap:wrap;
+gap:10px;
+}
+.search input{
+padding:10px;
+border-radius:20px;
+border:1px solid #ccc;
+width:250px;
+}
+.cart{font-weight:600}
+
+/* DARK TOGGLE BUTTON */
+.toggle-btn{
+padding:8px 14px;
+border:none;
+border-radius:20px;
+background:#111;
+color:white;
+cursor:pointer;
+}
+
+/* SECTION BUTTONS */
+.section-bar{
+display:flex;
+justify-content:center;
+gap:15px;
+padding:20px;
+flex-wrap:wrap;
+}
+.section-bar button{
+padding:10px 20px;
+border:none;
+background:#ff4d4d;
+color:white;
+border-radius:25px;
+cursor:pointer;
+}
+
+/* CATEGORY */
+.category-bar{
+display:flex;
+justify-content:center;
+gap:10px;
+flex-wrap:wrap;
+padding-bottom:20px;
+}
+.category-bar button{
+padding:6px 12px;
+border:1px solid #ccc;
+background:white;
+border-radius:20px;
+cursor:pointer;
+font-size:12px;
+}
+
+/* PRODUCTS GRID */
+.products{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+padding:20px 40px;
+}
+@media(max-width:768px){
+.products{grid-template-columns:1fr;}
+}
+
+.card{
+background:white;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+overflow:hidden;
+transition:.3s;
+position:relative;
+}
+.card:hover{transform:translateY(-5px)}
+.card img{
+width:100%;
+height:200px;
+object-fit:cover;
+}
+.card-content{padding:15px}
+.actions{
+display:flex;
+justify-content:space-between;
+margin-top:10px;
+}
+button{
+cursor:pointer;
+border:none;
+padding:6px 10px;
+border-radius:5px;
+}
+.wishlist{background:none;font-size:18px}
+.cart-btn{background:#ff4d4d;color:white}
+.view-btn{background:#111;color:white}
+
+/* MODAL */
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.6);
+justify-content:center;
+align-items:center;
+}
+.modal-content{
+background:white;
+width:90%;
+max-width:500px;
+padding:20px;
+border-radius:10px;
+}
+.modal img{
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:10px;
+}
+.close{
+text-align:right;
+cursor:pointer;
+font-weight:bold;
+}
+
+/* WHATSAPP */
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:white;
+padding:15px;
+border-radius:50%;
+font-size:20px;
+text-decoration:none;
+}
+
+/* ===== DARK MODE ===== */
+body.dark{
+background:#111;
+color:#eee;
+}
+
+body.dark .topbar{
+background:#1c1c1c;
+box-shadow:none;
+}
+
+body.dark .card{
+background:#1e1e1e;
+box-shadow:0 5px 20px rgba(0,0,0,0.6);
+}
+
+body.dark .category-bar button{
+background:#2a2a2a;
+color:#eee;
+border:1px solid #444;
+}
+
+body.dark .modal-content{
+background:#1e1e1e;
+color:white;
+}
+
+body.dark .hero{
+background:linear-gradient(135deg,#000000,#222222);
+}
+
+body.dark .search input{
+background:#2a2a2a;
+color:white;
+border:1px solid #444;
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+<h1>Gift Toy Stationery World Ratlam</h1>
+<p>Explore 15000+ Amazing Products</p>
+<button onclick="scrollToProducts()">Shop Now</button>
+</div>
+
+<div class="topbar">
+<div class="search">
+<input type="text" placeholder="Search products..." onkeyup="searchProducts(this.value)">
+</div>
+
+<div class="cart">🛒 Cart: <span id="cartCount">0</span></div>
+
+<button class="toggle-btn" onclick="toggleDarkMode()" id="darkToggle">🌙</button>
+</div>
+
+<div class="section-bar">
+<button onclick="showSection('Gifts')">Gifts</button>
+<button onclick="showSection('Toys')">Toys</button>
+<button onclick="showSection('Stationery')">Stationery</button>
+</div>
+
+<div class="category-bar" id="categoryBar"></div>
+<div class="products" id="productContainer"></div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+<div class="modal-content">
+<div class="close" onclick="closeModal()">X</div>
+<img id="modalImg">
+<h3 id="modalTitle"></h3>
+<p id="modalPrice"></p>
+<button onclick="sendWhatsApp()">📱 Inquire on WhatsApp</button>
+</div>
+</div>
+
+<a href="#" class="whatsapp">💬</a>
+
+<script>
+
+const categories={
+Gifts:["Birthday","Anniversary","Love","Corporate","Kids","Festival","Premium","Custom","Couple","Decor"],
+Toys:["RC","Soft","Educational","Outdoor","Battery","Dolls","Cars","Blocks","Animals","Games"],
+Stationery:["School","Office","Art","Craft","Diaries","Bags","Pens","Files","Bottles","Accessories"]
+};
+
+let cart=0;
+let selectedProduct="";
+
+function scrollToProducts(){
+document.getElementById("productContainer").scrollIntoView({behavior:'smooth'});
+}
+
+function showSection(section){
+const categoryBar=document.getElementById("categoryBar");
+const container=document.getElementById("productContainer");
+
+categoryBar.innerHTML="";
+container.innerHTML="";
+
+categories[section].forEach(cat=>{
+categoryBar.innerHTML+=`<button onclick="filterCategory('${cat}')">${cat}</button>`;
+});
+
+for(let i=1;i<=50;i++){
+let category=categories[section][i%10];
+let price=Math.floor(Math.random()*2000)+200;
+
+container.innerHTML+=`
+<div class="card" data-category="${category}">
+<img src="https://picsum.photos/400/300?random=${section+i}">
+<div class="card-content">
+<h3>${section} Product ${i}</h3>
+<p>₹ ${price}</p>
+<div class="actions">
+<button class="wishlist" onclick="toggleWishlist(this)">🤍</button>
+<button class="cart-btn" onclick="addToCart()">Add</button>
+<button class="view-btn" onclick="openModal(this)">View</button>
+</div>
+</div>
+</div>`;
+}
+}
+
+function filterCategory(category){
+document.querySelectorAll(".card").forEach(card=>{
+card.style.display=card.dataset.category===category?"block":"none";
+});
+}
+
+function searchProducts(keyword){
+keyword=keyword.toLowerCase();
+document.querySelectorAll(".card").forEach(card=>{
+let title=card.querySelector("h3").innerText.toLowerCase();
+card.style.display=title.includes(keyword)?"block":"none";
+});
+}
+
+function addToCart(){
+cart++;
+document.getElementById("cartCount").innerText=cart;
+}
+
+function toggleWishlist(btn){
+btn.innerText=btn.innerText==="🤍"?"❤️":"🤍";
+}
+
+function openModal(btn){
+let card=btn.closest(".card");
+selectedProduct=card.querySelector("h3").innerText;
+let img=card.querySelector("img").src;
+let price=card.querySelector("p").innerText;
+
+document.getElementById("modalImg").src=img;
+document.getElementById("modalTitle").innerText=selectedProduct;
+document.getElementById("modalPrice").innerText=price;
+document.getElementById("modal").style.display="flex";
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
+function sendWhatsApp(){
+let phone="917777880222";
+let message=`Hello, I am interested in ${selectedProduct}`;
+window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`,'_blank');
+}
+
+/* DARK MODE FUNCTION */
+function toggleDarkMode(){
+document.body.classList.toggle("dark");
+let btn=document.getElementById("darkToggle");
+
+if(document.body.classList.contains("dark")){
+btn.innerText="☀️";
+localStorage.setItem("theme","dark");
+}else{
+btn.innerText="🌙";
+localStorage.setItem("theme","light");
+}
+}
+
+/* Remember theme */
+window.onload=function(){
+if(localStorage.getItem("theme")==="dark"){
+document.body.classList.add("dark");
+document.getElementById("darkToggle").innerText="☀️";
+}
+}
+
+showSection("Gifts");
+
+</script>
+
+</body>
+</html>
